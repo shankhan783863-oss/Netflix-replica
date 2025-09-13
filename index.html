@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-left">
+                <div class="logo">NETFLIX</div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="#" class="nav-link active" data-category="home">Home</a>
+                    <a href="#" class="nav-link" data-category="series">TV Shows</a>
+                    <a href="#" class="nav-link" data-category="movies">Movies</a>
+                    <a href="#" class="nav-link" data-category="new">New & Popular</a>
+                    <a href="#" class="nav-link" data-category="mylist">My List</a>
+                </nav>
+            </div>
+            <div class="navbar-right">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search titles..." id="searchInput">
+                    <button class="search-btn" id="searchBtn">🔍</button>
+                    <button class="search-clear hidden" id="searchClear">✕</button>
+                </div>
+                <div class="profile-container">
+                    <div class="profile-icon" id="profileIcon">👤</div>
+                    <div class="profile-dropdown hidden" id="profileDropdown">
+                        <div class="profile-option" data-action="settings">Account Settings</div>
+                        <div class="profile-option" data-action="help">Help Center</div>
+                        <div class="profile-option" data-action="signout">Sign Out</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+    </header>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Hero Banner Section -->
+    <section class="hero-banner" id="heroBanner">
+        <div class="hero-content">
+            <h1 class="hero-title" id="heroTitle">Stranger Things</h1>
+            <p class="hero-description" id="heroDescription">When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl.</p>
+            <div class="hero-buttons">
+                <button class="btn btn--primary hero-btn" id="heroPlayBtn">▶ Play</button>
+                <button class="btn btn--secondary hero-btn" id="heroInfoBtn">ℹ More Info</button>
+            </div>
+        </div>
+        <div class="hero-gradient"></div>
+    </section>
+
+    <!-- Content Filters -->
+    <div class="content-filters" id="contentFilters">
+        <div class="filter-section">
+            <select class="form-control filter-select" id="genreFilter">
+                <option value="">All Genres</option>
+                <option value="Action">Action</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Drama">Drama</option>
+                <option value="Horror">Horror</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+                <option value="Thriller">Thriller</option>
+                <option value="Documentary">Documentary</option>
+            </select>
+            <select class="form-control filter-select" id="sortFilter">
+                <option value="default">Default Order</option>
+                <option value="recent">Recently Added</option>
+                <option value="popular">Most Popular</option>
+                <option value="az">A-Z</option>
+                <option value="year">Release Year</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Content Rows -->
+    <main class="content-main" id="contentMain">
+        <div class="content-row" id="trendingRow">
+            <h2 class="row-title">Trending Now</h2>
+            <div class="row-container">
+                <button class="row-nav row-nav-left" data-slider="trendingSlider">‹</button>
+                <div class="content-slider" id="trendingSlider"></div>
+                <button class="row-nav row-nav-right" data-slider="trendingSlider">›</button>
+            </div>
+        </div>
+
+        <div class="content-row" id="popularRow">
+            <h2 class="row-title">Popular on Netflix</h2>
+            <div class="row-container">
+                <button class="row-nav row-nav-left" data-slider="popularSlider">‹</button>
+                <div class="content-slider" id="popularSlider"></div>
+                <button class="row-nav row-nav-right" data-slider="popularSlider">›</button>
+            </div>
+        </div>
+
+        <div class="content-row" id="actionRow">
+            <h2 class="row-title">Action Movies</h2>
+            <div class="row-container">
+                <button class="row-nav row-nav-left" data-slider="actionSlider">‹</button>
+                <div class="content-slider" id="actionSlider"></div>
+                <button class="row-nav row-nav-right" data-slider="actionSlider">›</button>
+            </div>
+        </div>
+
+        <div class="content-row" id="comedyRow">
+            <h2 class="row-title">Comedy Shows</h2>
+            <div class="row-container">
+                <button class="row-nav row-nav-left" data-slider="comedySlider">‹</button>
+                <div class="content-slider" id="comedySlider"></div>
+                <button class="row-nav row-nav-right" data-slider="comedySlider">›</button>
+            </div>
+        </div>
+
+        <div class="content-row" id="documentariesRow">
+            <h2 class="row-title">Documentaries</h2>
+            <div class="row-container">
+                <button class="row-nav row-nav-left" data-slider="documentariesSlider">‹</button>
+                <div class="content-slider" id="documentariesSlider"></div>
+                <button class="row-nav row-nav-right" data-slider="documentariesSlider">›</button>
+            </div>
+        </div>
+
+        <!-- My List Section (hidden by default) -->
+        <div class="content-row hidden" id="myListRow">
+            <h2 class="row-title">My List</h2>
+            <div class="row-container">
+                <div class="content-slider" id="myListSlider">
+                    <div class="empty-list">
+                        <p>Your list is empty. Add titles by selecting the + button on shows and movies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Video Player Overlay -->
+    <div class="video-player-overlay hidden" id="videoPlayerOverlay">
+        <div class="video-player-container">
+            <div class="video-player">
+                <div class="video-content">
+                    <div class="video-placeholder">
+                        <div class="play-icon">▶</div>
+                        <p>Playing: <span id="playingTitle">Movie Title</span></p>
+                    </div>
+                </div>
+                <div class="video-controls" id="videoControls">
+                    <div class="controls-row">
+                        <button class="control-btn" id="playPauseBtn">⏸</button>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <span class="time-display">0:00 / 1:45:30</span>
+                        </div>
+                        <div class="volume-container">
+                            <button class="control-btn" id="volumeBtn">🔊</button>
+                            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50">
+                        </div>
+                        <button class="control-btn" id="fullscreenBtn">⛶</button>
+                        <button class="control-btn close-player" id="closePlayerBtn">✕</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Movie Detail Modal -->
+    <div class="modal hidden" id="movieModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="modal-hero">
+                <img class="modal-image" id="modalImage" src="" alt="">
+                <div class="modal-hero-content">
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <div class="modal-meta">
+                        <span class="modal-year" id="modalYear"></span>
+                        <span class="modal-rating" id="modalRating"></span>
+                        <span class="modal-duration" id="modalDuration"></span>
+                    </div>
+                    <div class="modal-buttons">
+                        <button class="btn btn--primary" id="modalPlayBtn">▶ Play</button>
+                        <button class="btn btn--secondary add-to-list-btn" id="modalListBtn" data-action="add">+ Add to List</button>
+                        <button class="btn btn--secondary like-btn" id="modalLikeBtn" data-action="like">👍</button>
+                        <button class="btn btn--secondary dislike-btn" id="modalDislikeBtn" data-action="dislike">👎</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-details">
+                <div class="modal-description" id="modalDescription"></div>
+                <div class="modal-info">
+                    <div class="modal-cast">
+                        <strong>Cast:</strong> <span id="modalCast"></span>
+                    </div>
+                    <div class="modal-genre">
+                        <strong>Genres:</strong> <span id="modalGenre"></span>
+                    </div>
+                </div>
+                <div class="modal-episodes" id="modalEpisodes"></div>
+                <div class="modal-similar" id="modalSimilar">
+                    <h3>More Like This</h3>
+                    <div class="similar-content" id="similarContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal hidden" id="confirmModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content confirm-modal-content">
+            <h3 id="confirmTitle">Confirm Action</h3>
+            <p id="confirmMessage">Are you sure you want to perform this action?</p>
+            <div class="confirm-buttons">
+                <button class="btn btn--secondary" id="confirmCancel">Cancel</button>
+                <button class="btn btn--primary" id="confirmOk">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
